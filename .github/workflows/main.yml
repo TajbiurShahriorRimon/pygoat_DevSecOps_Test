@@ -14,7 +14,7 @@ jobs:
       - name: Setup uo Python
         uses: actions/setup-python@v2
         with:
-          python-version: 3.8
+          python-version: '3.11'
 
       # Installing bandit, a tool for security scanning
       - name: Install Bandit
