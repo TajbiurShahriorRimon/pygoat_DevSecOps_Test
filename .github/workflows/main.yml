@@ -1,0 +1,26 @@
+name: CI
+
+on: [push]
+
+jobs:
+  sast_scan:
+    name: Run Bandit Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Setup uo Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: 3.8
+
+      # Installing bandit, a tool for security scanning
+      - name: Install Bandit
+        run: pip install bandit
+
+      # command to run the bandit on from the present directory which is indicated by the dot "." sign 
+      # and -r means recursivly, that is, inner directories files will also be scanned
+      - name: Run Bandit Scan
+        run: bandit -r .
