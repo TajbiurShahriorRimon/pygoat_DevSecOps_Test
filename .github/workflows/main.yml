@@ -27,7 +27,7 @@ jobs:
 
       # the following job is to store the report in the dojo which is a vulnerablility tool.
       - name: Upload Artifact
-        uses: actions/checkout@v2
+        uses: actions/upload-artifact@v3
         # the following line suggest that even if the previoud job fails, still the fillowing line will be executed.
         if: always()
         with:
