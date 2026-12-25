@@ -11,7 +11,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v2
 
-      - name: Setup uo Python
+      - name: Setup up Python
         uses: actions/setup-python@v2
         with:
           python-version: '3.11'
@@ -23,4 +23,22 @@ jobs:
       # command to run the bandit on from the present directory which is indicated by the dot "." sign 
       # and -r means recursivly, that is, inner directories files will also be scanned
       - name: Run Bandit Scan
-        run: bandit -ll -ii -r .
+        run: bandit -ll -ii -r . -f json -o bandit-report.json
+
+      # the following job is to store the report in the dojo which is a vulnerablility tool.
+      - name: Upload Artifact
+        uses: actions/checkout@v2
+        # the following line suggest that even if the previoud job fails, still the fillowing line will be executed.
+        if: always()
+        with:
+          name: bandit-findings
+          # since every job is run on a different machine, and when the execution is over, all the machines get cleaned up
+          # the report will not be existing anymore. so we have to store the report and the following line points
+          # to the path or folder.
+          path: bandit-report.json
+
+
+
+
+
+
