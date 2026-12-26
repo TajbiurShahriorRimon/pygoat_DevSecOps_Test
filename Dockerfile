@@ -1,5 +1,5 @@
-FROM python:3.11.0b1-buster
-
+# 1. Use a supported Debian 12 (bookworm) base image
+FROM python:3.11-slim-bookworm
 
 # set work directory
 WORKDIR /app
@@ -15,14 +15,14 @@ ENV PYTHONUNBUFFERED=1
 
 
 # Install dependencies
-RUN python -m pip install --no-cache-dir pip==22.0.4
+RUN python -m pip install --no-cache-dir --upgrade pip
 COPY requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 
 # copy project
 COPY . /app/
-
+RUN python3 /app/manage.py migrate
 
 # install pygoat
 EXPOSE 8000
