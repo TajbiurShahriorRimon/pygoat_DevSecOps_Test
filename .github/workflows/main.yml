@@ -54,18 +54,28 @@ jobs:
       - name: Build Docker Image
         run: docker build -f Dockerfile -t myapp:latest .
 
-      - name: Docker Scout Scan
+      # commented out the below code snippet cause the folloiwng code snippet is from "Docker Scout" marketplace
+      # and is an alternative.
+      #- name: Docker Scout Scan
         # in the following command, the first line is to download the docker scout scan tool
         # the last line docker scout cves is to scan the images for finding vulnerabilities
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/docker/scout-cli/main/install.sh -o install-scout.sh
-          sh install-scout.sh
+        #run: |
+          #curl -fsSL https://raw.githubusercontent.com/docker/scout-cli/main/install.sh -o install-scout.sh
+          #sh install-scout.sh
 
-          echo ${{ secrets.REPO_PWD }} | docker login -u ${{ secrets.REPO_USER }} --password-stdin
+          #echo ${{ secrets.REPO_PWD }} | docker login -u ${{ secrets.REPO_USER }} --password-stdin
           
-          docker scout quickview
-          docker scout cves
-        
+          #docker scout quickview
+          #docker scout cves
+
+      - name: Docker Scout Scan
+        uses: docker/scout-action@v1.26.0
+
+        with:
+          dockerhub-user: ${{ secrets.REPO_USER }}
+          dockerhub-password: ${{ secrets.REPO_PWD }}
+
+          command: quickview,cves
         
 
 
