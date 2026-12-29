@@ -77,11 +77,8 @@ jobs:
 
           command: cves
           image: myapp:latest
+          only-severities: critical,high
           sarif-file: scout-report.sarif
-
-      - name: Write Docker Scout Summary
-        if: always()
-        run: docker scout quickview --only-severities critical,high myapp:latest >> $GITHUB_STEP_SUMMARY
 
       - name: Upload Scout Artifact
         uses: actions/upload-artifact@v4
